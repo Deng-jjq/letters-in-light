@@ -1,7 +1,0 @@
-[
-  {"key": "encounter", "title": "遇见", "artist": "孙燕姿", "composer": "林一峰", "duration": 210.55, "companion": 0},
-  {"key": "fair", "title": "园游会", "artist": "周杰伦", "composer": "周杰伦", "duration": 60, "companion": 1},
-  {"key": "half", "title": "小半", "artist": "陈粒", "composer": "陈粒", "duration": 297.26, "companion": 2},
-  {"key": "souvenir", "title": "雨爱", "artist": "杨丞琳", "composer": "金大洲", "duration": 262.4, "companion": 0},
-  {"key": "cheers", "title": "我们万岁", "artist": "陈奕迅", "composer": "翁玮盈", "duration": 236.66, "companion": 3, "trimDb": -7.7}
-]
