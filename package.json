@@ -1,0 +1,28 @@
+{
+  "name": "letters-window",
+  "version": "1.0.0",
+  "private": true,
+  "description": "光影来信 · 窗边的午后",
+  "scripts": {
+    "preview": "node web/serve.cjs",
+    "review": "node web/assemble.cjs",
+    "build": "node web/assemble.cjs --portable",
+    "plates": "node checks/album-plates.cjs",
+    "check:browser": "node checks/browser.cjs",
+    "check:book": "node checks/browser.cjs --book",
+    "check:interaction": "node checks/browser.cjs --edges && node checks/browser.cjs --network",
+    "compare": "node post/compare.cjs && node checks/browser.cjs --comparison",
+    "check:portable": "node checks/portable.cjs",
+    "check:video": "node checks/cuts.cjs",
+    "check:layout": "node checks/register.cjs",
+    "check": "npm run check:layout && npm run check:video && npm run check:portable && npm run check:browser -- --offline --play",
+    "film": "node post/compose.cjs && node post/compose.cjs --portrait",
+    "journey": "node post/journey.cjs",
+    "frames": "node post/frames.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "sharp": "0.35.5",
+    "playwright": "1.62.1"
+  }
+}

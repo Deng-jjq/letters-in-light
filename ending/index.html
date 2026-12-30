@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1b1718">
+  <meta name="description" content="光影来信的尾声。信封里有几张散落的相片，翻到背面，读读留下的字。">
+  <title>光影来信 · 信封里的几张相片</title>
+  <link rel="icon" href="assets/aperture.svg">
+  <link rel="stylesheet" href="ending.css">
+</head>
+<body class="pre">
+  <main class="stage" id="stage">
+    <div class="top" id="top">
+      <header class="nav">
+        <a class="brand rise" href="#top" aria-label="光影来信，回到页首">
+          <img width="42" height="42" src="assets/aperture.svg" alt="">
+          <span>光影来信<small lang="en">LETTERS IN LIGHT</small></span>
+        </a>
+        <nav class="menu rise" style="--d:.06s" aria-label="片尾">
+          <button type="button" data-to="card">读便签</button>
+          <button type="button" id="again">重新显影</button>
+          <a id="replay" href="../Window.html">重看开场</a>
+        </nav>
+      </header>
+      <h1 class="tag rise" style="--d:.1s"><em class="hand" lang="en">P.S.</em>信封里的<br>几张相片</h1>
+      <div class="copy rise" style="--d:.18s">
+        <span class="folio" id="folio" aria-hidden="true" lang="en">AFTERWORD</span>
+        <div id="copy" aria-live="polite" aria-atomic="true"></div>
+      </div>
+      <div class="row" id="row" role="group" aria-label="六张散页，使用左右方向键选择，按回车打开"></div>
+      <div class="catch" id="catch" aria-hidden="true"></div>
+    </div>
+    <footer class="panel" id="panel">
+      <div class="cols rise" style="--d:.3s">
+        <div class="index-line">
+          <h2>相纸目录</h2>
+          <p class="hint" id="hint"><img src="assets/slide.svg" width="26" height="12" alt=""><span>拖动换位，点开看背面</span></p>
+        </div>
+        <nav id="index" aria-label="按编号查看六张散页"></nav>
+      </div>
+      <p class="head rise" style="--d:.38s">下次见面，<br>拍张合照吧<span>。</span></p>
+    </footer>
+  </main>
+  <div class="view" id="view" tabindex="-1" role="dialog" aria-modal="true" aria-label="查看相纸" aria-describedby="tip">
+    <div class="dark"></div><div class="lamp"></div>
+    <div class="fly" id="fly"><div class="flip" id="flip">
+      <div class="face front" id="front"></div>
+      <div class="face back" id="back" aria-hidden="true">
+        <div class="address"><span id="backNumber"></span><span lang="en">LETTERS IN LIGHT</span></div>
+        <p id="note"></p>
+        <span class="hand sign" lang="en" id="sign"></span>
+      </div>
+    </div></div>
+    <div class="tools" id="tools">
+      <p id="tip" aria-live="polite"></p>
+      <div><button type="button" id="turn">翻到背面</button><button type="button" id="put">放回去</button></div>
+    </div>
+  </div>
+  <script src="ending.js"></script>
+</body>
+</html>

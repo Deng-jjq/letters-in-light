@@ -1,0 +1,18 @@
+<div id="film" role="region" aria-label="光影来信，窗边的午后" aria-describedby="sceneDescription">
+  <picture id="windowPoster" aria-hidden="true">
+    <source media="(orientation:portrait)" srcset="film/tall/0000.webp">
+    <img src="film/take/0000.webp" alt="" fetchpriority="high">
+  </picture>
+  <canvas id="windowScene" aria-hidden="true"></canvas>
+  <video id="windowAir" aria-hidden="true" playsinline muted loop preload="none" disablepictureinpicture></video>
+  <div id="windowTitle" role="heading" aria-level="1">
+    <span>光影来信</span>
+    <small lang="en">LETTERS IN LIGHT</small>
+  </div>
+  <div id="windowTools">
+    <button type="button" id="pauseFilm" aria-label="播放开场" aria-keyshortcuts="Space"><svg class="icon" aria-hidden="true"><use href="#triangle"/></svg><span>播放</span></button>
+    <button type="button" id="bypass" aria-keyshortcuts="Escape">跳过开场</button>
+  </div>
+  <p id="sceneDescription" class="scene-alt">女孩望向窗边的粉色相机。合着的日记旁放着两张相纸，印着窗边和花丛里的你。镜头靠近，对焦环顺时针转动，光圈刻度接入六台相机的转盘。可以上下滚动观看，也可以按空格播放或暂停。</p>
+  <button type="button" id="roll" aria-label="播放开场，也可向下滚动" title="点击播放开场"><span>向下滚动</span></button>
+</div>
