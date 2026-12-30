@@ -1,0 +1,86 @@
+<section id="listening" class="lr" aria-label="午后电台" hidden>
+  <audio id="broadcast" preload="none"></audio>
+  <div class="lr-tools">
+    <button type="button" id="toLetterAgain">@icon(ArrowLeft)回到手账</button>
+    <div>
+      <button type="button" id="openSongs" aria-haspopup="dialog">@icon(ListMusic)歌单</button>
+      <button type="button" id="tuneSong" title="从本机选择音乐，可以多选">@icon(Music2)选歌</button>
+      <input type="file" multiple accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg,.aac,.opus,.mp4" id="localSong" hidden>
+      <button type="button" id="fromRadio">@icon(Orbit)自由视角</button>
+    </div>
+  </div>
+  <div id="radioPanel" role="group" aria-label="转动收音机的旋钮">
+    <div id="radioGlass">
+      <canvas id="stationLCD" width="768" height="340" aria-hidden="true"></canvas>
+      <span id="onDeck" aria-live="polite" aria-atomic="true"></span>
+      <button id="inspectLCD" type="button" aria-label="放大收音机屏幕" aria-describedby="onDeck" aria-pressed="false" title="靠近看看"></button>
+      <section id="lcdQuestion" role="dialog" aria-labelledby="lcdTitle" hidden>
+        <p id="lcdTitle" aria-live="polite">看最后的相片吗？</p>
+        <div>
+          <button id="toPrints" type="button">确定</button>
+          <button id="keepListening" type="button">取消</button>
+        </div>
+      </section>
+    </div>
+    <i id="lrLight" aria-hidden="true"></i>
+    <button type="button" class="dial-hit" id="lrPower" aria-label="打开收音机" title="按下红色开关"></button>
+    <button type="button" class="dial-hit" id="lrSound" role="slider" aria-label="音量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-valuetext="62%" title="旋转左边的音量旋钮"><i></i></button>
+    <button type="button" class="dial-hit" id="lrTune" aria-label="切歌旋钮" aria-description="向左滑动上一首，向右滑动下一首"><i></i></button>
+  </div>
+  <div id="dialTip" aria-hidden="true" hidden></div>
+  <div class="lr-bottom">
+    <button id="readLCD" type="button" aria-pressed="false">@icon(ScanLine)<span>放大小屏</span></button>
+    <div class="playbar">
+      <div class="lr-arrows">
+        <button type="button" id="prevSong" aria-label="上一首" title="上一首">@icon(SkipBack)</button>
+        <button type="button" id="listen" aria-label="播放" title="播放或暂停">@icon(Play)@icon(Pause)@icon(RotateCcw)</button>
+        <button type="button" id="nextSong" aria-label="下一首" title="下一首">@icon(SkipForward)</button>
+      </div>
+      <span id="elapsed">0:00</span>
+      <input type="range" id="scrub" aria-label="歌曲播放进度" min="0" max="1" step=".1" value="0" aria-valuetext="0 分 0 秒" disabled>
+      <span id="length">–:––</span>
+    </div>
+    <button type="button" id="sweep" aria-label="去看片尾" aria-haspopup="dialog" aria-expanded="false" aria-controls="lcdQuestion" title="在收音机上确认，看看最后的相片">
+      <span id="sweepLabel">去看片尾</span><span class="path-arrow">@icon(ArrowRight)</span>
+    </button>
+  </div>
+  <p id="radioNote" role="status" aria-live="polite" hidden></p>
+</section>
+<template id="pencil">@icon(PencilLine)</template>
+<dialog id="stations" aria-label="歌单">
+ <div class="tuner-sheet">
+   <div class="st-head">
+    <div>歌单 <span id="stationIndex" aria-live="polite"></span></div>
+    <div>
+     <button id="addSongs" type="button">@icon(Plus)添加音乐</button>
+     <button id="closeSongs" type="button" aria-label="关闭歌单" autofocus>@icon(X)</button>
+    </div>
+   </div>
+   <div id="tracks" role="list" aria-label="选择曲目"></div>
+   <div class="tune-style"><span>小咔的装扮</span><div id="pets" role="group" aria-label="切换屏幕表情"></div></div>
+   <div class="st-player">
+     <div id="stClock"></div>
+     <div class="lr-arrows">
+       <button type="button" id="stPrev" aria-label="上一首">@icon(SkipBack)</button>
+       <button type="button" id="stToggle" aria-label="播放">@icon(Play)@icon(Pause)@icon(RotateCcw)</button>
+       <button type="button" id="stNext" aria-label="下一首">@icon(SkipForward)</button>
+     </div>
+     <span id="stDuration"></span>
+   </div>
+   <p class="st-hint" id="stHelp" role="status" hidden></p>
+ </div>
+</dialog>
+<dialog id="liner" aria-labelledby="linerTitle">
+  <form id="linerForm">
+    <h3 id="linerTitle">曲目信息</h3>
+    <label>歌名<input id="songTitle" required maxlength="100" autocomplete="off"></label>
+    <label>歌手<input id="songArtist" maxlength="100" autocomplete="off"></label>
+    <label>作曲<input id="songComposer" maxlength="100" autocomplete="off"></label>
+    <p id="saveScope"></p>
+    <div><button type="button" id="resetLiner">恢复原信息</button><button type="button" id="cancelLiner">取消</button><button type="submit">保存</button></div>
+  </form>
+</dialog>
+<dialog id="lastPage" aria-label="光影来信，最后的几张相片">
+  <div id="filmBite"><div id="printWindow"><iframe id="endingRoll" title="最后的几张相片" allow="fullscreen"></iframe></div></div>
+  <canvas id="pixelCrossing" aria-hidden="true" width="192" height="85" hidden></canvas>
+</dialog>

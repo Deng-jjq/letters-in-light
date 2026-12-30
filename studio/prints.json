@@ -1,0 +1,42 @@
+{
+  "shelf": {
+    "width": 210,
+    "height": 157
+  },
+  "ice": {
+    "width": 189,
+    "height": 210
+  },
+  "pool": {
+    "width": 210,
+    "height": 146
+  },
+  "clouds": {
+    "width": 210,
+    "height": 157
+  },
+  "tulips": {
+    "width": 1440,
+    "height": 811
+  },
+  "talk": {
+    "width": 1144,
+    "height": 812
+  },
+  "ship": {
+    "width": 1440,
+    "height": 1080
+  },
+  "bridge": {
+    "width": 1080,
+    "height": 810
+  },
+  "garden": {
+    "width": 1080,
+    "height": 1306
+  },
+  "volunteer": {
+    "width": 1080,
+    "height": 1440
+  }
+}

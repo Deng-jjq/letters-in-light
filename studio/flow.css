@@ -1,0 +1,63 @@
+/* The album owns a sliding gesture from press to release. Browsers may
+   still pinch-zoom. The prologue and the desk keep their native scroll. */
+/* During the final frames a visible control is active just before the
+   prologue is retired. Even that first touch belongs to the camera. */
+body:not(.returning) :is(header:not([inert]),main:not([inert]) .stage){touch-action:pinch-zoom}
+body #note{transition-property:opacity,transform}
+#note.dial-cue{
+ bottom:calc(max(4.8svh,env(safe-area-inset-bottom)) + 66px);
+ padding:8px 16px;background:#523524ed;color:#fff6e9;
+ font:400 13px/1.55 var(--serif);letter-spacing:.06em;
+ box-shadow:0 3px 13px #48200a1f
+}
+.returning #note.dial-cue,.visiting #note.dial-cue,.prologue #note.dial-cue{visibility:hidden}
+@media(max-width:859px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ #note.dial-cue{bottom:calc(max(3.2svh,env(safe-area-inset-bottom)) + 6svh + 7px);font-size:12px;padding:6px 13px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #note.dial-cue{bottom:calc(13svh + 8px);font-size:12px;padding:5px 12px}
+}
+@media(prefers-reduced-motion:reduce){#note.dial-cue{transition:none}}
+/* Focusing a control on a sticky stage can recenter the document, not
+   just the control. The album already reserves its whole scroll runway. */
+body.with-book .stage{position:fixed;inset:0 auto auto 0;width:100%}
+/* Overscan belongs to the film, not to a scrollable box. Focusing a button
+   after a viewport change must never pan the film away from its targets. */
+body #desk,body #film,body #listening,body #walk,body #lastPage,body #printWindow{
+ overflow:clip;overflow-anchor:none
+}
+#windowLink,#windowLink[hidden],#backToWindow[hidden],.stage.first-stop .hint{display:none}
+#backToWindow{display:inline-flex;align-items:center;white-space:nowrap;gap:8px;color:#784333;font:400 14px/1.4 var(--serif);min-height:44px;letter-spacing:.12em}
+#backToWindow .icon{height:19px;width:19px;transition:transform .27s}
+#backToWindow:hover .icon{transform:translateX(-4px)}
+/* The original :after is just a 1 px underline. Give the indicator the
+   whole height of the button without moving the active underline. */
+.frames button.exposed:after{top:0;height:auto;pointer-events:none;background:radial-gradient(circle at 91% 13%,#914133 0 2.55px,#fff2df 2.9px 3.9px,transparent 4.3px)}
+#letterRadio{display:none}
+.with-book #letterPage #letterRadio{display:inline-flex;gap:.75em;padding-inline:1.35em;color:#fff8ee;background:#854a36;height:44px;letter-spacing:.14em}
+.with-book #letterPage a[href="#album"]{display:none}
+#letterPage p{text-wrap:pretty}
+#letterPage>.sheet-content{background:linear-gradient(110deg,#fff8ec 0,#f4e6d5 100%)}
+#letterPage .tag{letter-spacing:.22em}
+#letterPage button.pill img{width:17px}
+#desk #pageCentre:disabled{white-space:nowrap}
+#desk .leaf-tools{font-variant-numeric:tabular-nums}
+.verse{word-break:keep-all}
+@media(max-width:1100px){#backToWindow{font-size:13px}}
+@media(max-width:859px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ #backToWindow{display:none}
+ header nav #windowLink:not([hidden]){display:flex}
+ #letterPage p{letter-spacing:.045em;font-size:clamp(13px,3.8vw,18px)}
+ .frames button.exposed:after{background:radial-gradient(circle at 88% 13%,#914133 0 2.1px,#fff6ec 2.4px 3.15px,transparent 3.5px)}
+}
+@media(max-width:630px) and (orientation:landscape){
+ #backToWindow{font-size:11px;gap:4px}
+ #backToWindow .icon{display:none}
+}
+@media(max-width:355px){
+ .verse{font-size:12.5px;letter-spacing:.023em}
+ .stage.last-page .actions{gap:5px}
+ .stage.last-page .bookshelf{margin-left:3px}
+ #desk #pageCentre,#desk #pageCentre:disabled{font-size:11.5px;letter-spacing:.025em}
+ #nextLeaf{font-size:12px}
+}
