@@ -2,7 +2,11 @@
 
 [打开预览](http://127.0.0.1:5180/?view=radio) · [操作说明](studio/README.md) · [小屏动态预览](小咔与雨爱.gif)
 
-## 对照依据和画面状态
+## 当前版本
+
+手账第 4 至 7 页提供「编辑本页」。可对照[翻开手账](studio/qa/spread.jpg)、[编辑模式](studio/qa/workshop.jpg)和[手机布局](studio/qa/handheld.jpg)。[当前歌单](studio/playlist.json)共五首，《雨爱》排在第四首。
+
+## 首轮验收存档（当时为四首歌）
 
 **原始视觉参照（source visual truth path）**　用户在「这个条件修改记得加上」附的 Browser User Comment 1 截图。定位路径为 `http://127.0.0.1:5181/?view=letter` → 到达电台 → `#listening #radioPanel #radioGlass button#nextPet`。截图作为对话内附件提供，无独立文件路径。原图约 1148 × 1280 像素，标注视口 797 × 889 CSS 像素。对照时按约 1.44 倍换算到 CSS 像素，排除蓝色标注框和注释气泡。参照状态为 0:00 / 0:35，原尺寸，暂停。
 
