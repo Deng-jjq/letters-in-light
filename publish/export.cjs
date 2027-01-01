@@ -1,20 +1,22 @@
-// Export the same material served by studio/serve.cjs. Only URLs and
-// transport encoding change. No machine-specific hostname is baked in.
+// Portable static edition with mobile transport and original fallback frames.
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
 const {gunzipSync} = require('node:zlib');
 const {createHash} = require('node:crypto');
 const assert = require('node:assert/strict');
+const mobile = require('./mobile.cjs');
 const root = path.join(__dirname, '..');
 const source = path.join(root, 'studio', 'public');
 const film = path.join(root, 'preview', 'film');
-const out = path.join(root, 'dist');
+const out = path.resolve(root,process.argv[2] || 'dist');
+assert(out===path.join(root,'dist')||out.startsWith(path.join(root,'tmp')+path.sep));
 const tracks = new Set(require('../studio/playlist.json').map(t => t.key));
 if (fs.existsSync(out) && fs.readdirSync(out).length) {
   throw Error('dist must be empty. Archive the previous export or build in a fresh checkout.');
 }
 const files = new Set();
+const checksums=[];
 function put(name, data) {
   assert(!files.has(name), 'Duplicate export: ' + name);
   assert(/^[\w./-]+$/.test(name) && !name.includes('..') && !name.startsWith('/'));
@@ -22,6 +24,7 @@ function put(name, data) {
   fs.mkdirSync(path.dirname(target), {recursive:true});
   fs.writeFileSync(target, data, {flag:'wx'});
   files.add(name);
+  checksums.push(createHash('sha256').update(data).digest('hex')+'  '+name);
 }
 function take(folder, name) {
   return fs.readFileSync(path.join(folder, name));
@@ -45,8 +48,6 @@ const ending = take(source,'ending.html').toString()
   .replaceAll('href="/?view=radio"', 'href="../?view=radio"')
   .replaceAll('href="/"', 'href="../"')
   .replace("$('replay').href = '/';", "$('replay').href = '../';");
-put('index.html', main);
-put('ending/index.html', ending);
 put('.nojekyll', '');
 put('s/world/map.json', take(source, 'world/map.json'));
 for (const screen of ['take','tall']) {
@@ -84,4 +85,13 @@ for (const key of tracks) {
     put('s/' + name, gunzipSync(take(source, name + '.gz')));
   }
 }
-console.log('Exported ' + files.size + ' files to dist for GitHub Pages or any static web root.');
+async function finish(){
+  const manifest=await mobile.build(out,put);
+  const extract=mobile.stills(put);
+  const home=mobile.enhance(extract(main,'./'),manifest,file=>take(source,'icons/'+file));
+  put('index.html',home);
+  put('ending/index.html',extract(ending,'../'));
+  put('checksums.sha256',checksums.sort().join('\n')+'\n');
+  console.log('Exported ' + files.size + ' files to '+path.relative(root,out)+'.');
+}
+finish().catch(err=>{console.error(err);process.exitCode=1});
